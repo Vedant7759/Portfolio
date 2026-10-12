@@ -1,8 +1,8 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import MagneticButton from './MagneticButton';
+import React from "react";
+import { motion } from "framer-motion";
+import MagneticButton from "./MagneticButton";
 
-const heroLines = ['VEDANT', 'VASUNDEKAR'];
+const heroLines = ["VEDANT", "VASUNDEKAR"];
 
 const Hero = () => {
   return (
@@ -28,24 +28,20 @@ const Hero = () => {
             ))}
           </h1>
 
-          <p className="availability">
-            AVAILABLE FOR OPPORTUNITIES
-          </p>
+          <p className="availability">AVAILABLE FOR OPPORTUNITIES</p>
 
           <p className="hero-subtitle">
-            Computer Science Engineer · Full Stack Developer · IoT Builder · Cloud Enthusiast
+            Computer Science Engineer · Full Stack Developer · IoT Builder ·
+            Cloud Enthusiast
           </p>
 
           <div className="hero-actions">
-            <MagneticButton
-              href="#projects"
-              className="btn primary"
-            >
+            <MagneticButton href="#projects" className="btn primary">
               View Work
             </MagneticButton>
 
             <MagneticButton
-              href="public\Resume_VasundekarVedant.pdf"
+              href="/Resume_VasundekarVedant.pdf"
               download
               className="btn secondary"
             >
@@ -62,7 +58,7 @@ const Hero = () => {
           transition={{
             duration: 0.8,
             delay: 0.15,
-            ease: 'easeOut',
+            ease: "easeOut",
           }}
         >
           <div className="hero-portrait-frame">

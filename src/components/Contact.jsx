@@ -1,10 +1,10 @@
-import React from 'react';
-import { Mail, Send, Download, Globe, ExternalLink } from 'lucide-react';
-import { useForm, ValidationError } from '@formspree/react';
-import MagneticButton from './MagneticButton';
+import React from "react";
+import { Mail, Send, Download, Globe, ExternalLink } from "lucide-react";
+import { useForm, ValidationError } from "@formspree/react";
+import MagneticButton from "./MagneticButton";
 
-const CONTACT_EMAIL = 'vedantvasundekar68@gmail.com';
-const FORMSPREE_FORM_ID = 'xwlvnrav';
+const CONTACT_EMAIL = "vedantvasundekar68@gmail.com";
+const FORMSPREE_FORM_ID = "xwlvnrav";
 
 const Contact = () => {
   const [state, handleSubmit] = useForm(FORMSPREE_FORM_ID);
@@ -22,14 +22,19 @@ const Contact = () => {
           <div className="contact-hero">
             <h3>Ready to turn an idea into a polished product?</h3>
             <p>
-              I’m available for product-minded work, thoughtful frontend engineering,
-              and ambitious side projects. Tell me a little about what you’re building.
+              I’m available for product-minded work, thoughtful frontend
+              engineering, and ambitious side projects. Tell me a little about
+              what you’re building.
             </p>
           </div>
 
           <div className="contact-links">
-            <MagneticButton href={`mailto:${CONTACT_EMAIL}`} className="contact-link">
-              <Mail size={16} />Email
+            <MagneticButton
+              href={`mailto:${CONTACT_EMAIL}`}
+              className="contact-link"
+            >
+              <Mail size={16} />
+              Email
             </MagneticButton>
             <MagneticButton
               href="https://github.com"
@@ -37,7 +42,8 @@ const Contact = () => {
               rel="noreferrer"
               className="contact-link"
             >
-              <Globe size={16} />GitHub
+              <Globe size={16} />
+              GitHub
             </MagneticButton>
             <MagneticButton
               href="https://linkedin.com/in/vedant3139"
@@ -45,10 +51,16 @@ const Contact = () => {
               rel="noreferrer"
               className="contact-link"
             >
-              <ExternalLink size={16} />LinkedIn
+              <ExternalLink size={16} />
+              LinkedIn
             </MagneticButton>
-            <MagneticButton href="public\Resume_VasundekarVedant.pdf" download className="contact-link special-link">
-              <Download size={16} />Download Resume
+
+            <MagneticButton
+              href="/Resume_VasundekarVedant.pdf"
+              download
+              className="btn secondary"
+            >
+              <Download size={16} /> Download Resume
             </MagneticButton>
           </div>
         </div>
@@ -61,9 +73,16 @@ const Contact = () => {
           </div>
 
           {state.succeeded ? (
-            <div className="contact-form-result" role="status" aria-live="polite">
+            <div
+              className="contact-form-result"
+              role="status"
+              aria-live="polite"
+            >
               <h4>Message sent successfully!</h4>
-              <p>Thanks for reaching out. I’ll get back to you as soon as possible.</p>
+              <p>
+                Thanks for reaching out. I’ll get back to you as soon as
+                possible.
+              </p>
               <button
                 type="button"
                 className="contact-submit"
@@ -86,7 +105,11 @@ const Contact = () => {
                     autoComplete="name"
                     required
                   />
-                  <ValidationError prefix="Name" field="name" errors={state.errors} />
+                  <ValidationError
+                    prefix="Name"
+                    field="name"
+                    errors={state.errors}
+                  />
                 </div>
 
                 <div className="contact-field">
@@ -99,7 +122,11 @@ const Contact = () => {
                     autoComplete="email"
                     required
                   />
-                  <ValidationError prefix="Email" field="email" errors={state.errors} />
+                  <ValidationError
+                    prefix="Email"
+                    field="email"
+                    errors={state.errors}
+                  />
                 </div>
 
                 <div className="contact-field contact-field--full">
@@ -111,7 +138,11 @@ const Contact = () => {
                     placeholder="Project, internship, collaboration…"
                     required
                   />
-                  <ValidationError prefix="Subject" field="subject" errors={state.errors} />
+                  <ValidationError
+                    prefix="Subject"
+                    field="subject"
+                    errors={state.errors}
+                  />
                 </div>
 
                 <div className="contact-field contact-field--full">
@@ -123,20 +154,27 @@ const Contact = () => {
                     rows={4}
                     required
                   />
-                  <ValidationError prefix="Message" field="message" errors={state.errors} />
+                  <ValidationError
+                    prefix="Message"
+                    field="message"
+                    errors={state.errors}
+                  />
                 </div>
               </div>
 
-
-              <button className="contact-submit" type="submit" disabled={state.submitting}>
-                <span>{state.submitting ? 'Sending...' : 'Send Message'}</span>
+              <button
+                className="contact-submit"
+                type="submit"
+                disabled={state.submitting}
+              >
+                <span>{state.submitting ? "Sending..." : "Send Message"}</span>
                 <Send size={17} />
               </button>
 
               <p className="contact-form-note" role="status" aria-live="polite">
                 {state.submitting
-                  ? 'Sending your message securely…'
-                  : 'Your message will be submitted securely through Formspree.'}
+                  ? "Sending your message securely…"
+                  : "Your message will be submitted securely through Formspree."}
               </p>
             </form>
           )}
