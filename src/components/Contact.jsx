@@ -1,19 +1,33 @@
-import React from "react";
-import { Mail, Send, Download, Globe, ExternalLink } from "lucide-react";
+import React, { useState } from "react";
+import { Mail, Send, Download, Globe, ExternalLink, Copy, Check } from "lucide-react";
 import { useForm, ValidationError } from "@formspree/react";
 import MagneticButton from "./MagneticButton";
+import { showToast } from "./Toast";
+import { copyText } from "../utils/site";
 
 const CONTACT_EMAIL = "vedantvasundekar68@gmail.com";
 const FORMSPREE_FORM_ID = "xwlvnrav";
 
 const Contact = () => {
   const [state, handleSubmit] = useForm(FORMSPREE_FORM_ID);
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyEmail = async () => {
+    const ok = await copyText(CONTACT_EMAIL);
+    if (ok) {
+      setCopied(true);
+      showToast("Email copied to clipboard");
+      window.setTimeout(() => setCopied(false), 2000);
+    } else {
+      showToast("Could not copy email");
+    }
+  };
 
   return (
     <section id="contact" className="section-shell contact-card">
       <div className="section-heading">
         <div className="section-title-backdrop">CONTACT</div>
-        <p className="eyebrow">04 / CONTACT</p>
+        <p className="eyebrow">06 / CONTACT</p>
         <h2>Let’s build something meaningful together.</h2>
       </div>
 
@@ -36,8 +50,17 @@ const Contact = () => {
               <Mail size={16} />
               Email
             </MagneticButton>
+            <button
+              type="button"
+              onClick={handleCopyEmail}
+              className="contact-link contact-copy-btn"
+              aria-label="Copy email address"
+            >
+              {copied ? <Check size={16} /> : <Copy size={16} />}
+              {copied ? "Copied!" : "Copy Email"}
+            </button>
             <MagneticButton
-              href="https://github.com"
+              href="https://github.com/Vedant7759"
               target="_blank"
               rel="noreferrer"
               className="contact-link"

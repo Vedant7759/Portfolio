@@ -7,7 +7,10 @@ import {
   Folder,
   Award,
   Mail,
+  Search,
 } from 'lucide-react';
+import GithubIcon from './GithubIcon';
+import { SECTIONS, scrollToSection } from '../utils/site';
 
 const navItems = [
   { href: '#home', icon: Home, label: 'Home', sectionId: 'home' },
@@ -20,6 +23,7 @@ const navItems = [
     sectionId: 'experience',
   },
   { href: '#projects', icon: Folder, label: 'Projects', sectionId: 'projects' },
+  { href: '#github', icon: GithubIcon, label: 'GitHub', sectionId: 'github' },
   {
     href: '#certificates',
     icon: Award,
@@ -34,15 +38,7 @@ const Sidebar = () => {
   const [scrollProgress, setScrollProgress] = useState(0);
 
   useEffect(() => {
-    const sections = [
-      'home',
-      'about',
-      'skills',
-      'experience',
-      'projects',
-      'certificates',
-      'contact',
-    ];
+    const sections = SECTIONS;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -87,33 +83,7 @@ const Sidebar = () => {
 
   const handleNavClick = (event, sectionId) => {
     event.preventDefault();
-
-    if (sectionId === 'home') {
-      window.scrollTo({
-        top: 0,
-        behavior: 'smooth',
-      });
-
-      return;
-    }
-
-    const target = document.getElementById(sectionId);
-
-    if (!target) return;
-
-    if (
-      window.lenis &&
-      typeof window.lenis.scrollTo === 'function'
-    ) {
-      window.lenis.scrollTo(target, {
-        offset: -80,
-      });
-    } else {
-      target.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start',
-      });
-    }
+    scrollToSection(sectionId);
   };
 
   return (
@@ -155,6 +125,17 @@ const Sidebar = () => {
           );
         })}
       </nav>
+
+      <button
+        type="button"
+        className="sidebar-search"
+        aria-label="Open command palette (Ctrl + K)"
+        title="Search (Ctrl + K)"
+        onClick={() => window.dispatchEvent(new CustomEvent('open-command-palette'))}
+      >
+        <Search size={18} />
+        <span className="nav-tooltip">Search · Ctrl K</span>
+      </button>
     </aside>
   );
 };

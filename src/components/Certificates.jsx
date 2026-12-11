@@ -1,12 +1,16 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   ArrowUpRight,
   Award,
+  Download,
   ExternalLink,
   Eye,
+  FileText,
   X,
 } from 'lucide-react';
 import MagneticButton from './MagneticButton';
+import useModalLock from '../hooks/useModalLock';
 
 // PDF files should be placed in public/certificates/ using these exact names.
 // Keep credentialUrl for official online verification and viewUrl for the local PDF.
@@ -97,26 +101,25 @@ const isValidWebUrl = (url) => /^https?:\/\/\S+$/i.test(url || '');
 
 const Certificates = () => {
   const [selectedCertificate, setSelectedCertificate] = useState(null);
+  const [activeKind, setActiveKind] = useState('All');
+  const [pdfLoaded, setPdfLoaded] = useState(false);
 
-  useEffect(() => {
-    if (!selectedCertificate) return undefined;
+  const kinds = useMemo(
+    () => ['All', ...new Set(certificates.map((item) => item.kind))],
+    []
+  );
 
-    const previousOverflow = document.body.style.overflow;
+  const visibleCertificates = certificates.filter(
+    (item) => activeKind === 'All' || item.kind === activeKind
+  );
 
-    const handleKeyDown = (event) => {
-      if (event.key === 'Escape') {
-        setSelectedCertificate(null);
-      }
-    };
+  const closeModal = useCallback(() => setSelectedCertificate(null), []);
+  useModalLock(Boolean(selectedCertificate), closeModal);
 
-    document.body.style.overflow = 'hidden';
-    window.addEventListener('keydown', handleKeyDown);
-
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [selectedCertificate]);
+  const openCertificate = (item) => {
+    setPdfLoaded(false);
+    setSelectedCertificate(item);
+  };
 
   return (
     <section id="certificates" className="section-shell">
@@ -133,9 +136,24 @@ const Certificates = () => {
         </p>
       </div>
 
+      <div className="filter-row" aria-label="Filter certificates by type">
+        {kinds.map((kind) => (
+          <button
+            type="button"
+            key={kind}
+            className={`filter-pill ${activeKind === kind ? 'active' : ''}`}
+            onClick={() => setActiveKind(kind)}
+            aria-pressed={activeKind === kind}
+          >
+            {kind}
+          </button>
+        ))}
+      </div>
+
       <div className="certificates-grid featured-certificates-grid">
-        {certificates.map((item, index) => {
+        {visibleCertificates.map((item) => {
           const hasVerification = isValidWebUrl(item.credentialUrl);
+          const index = certificates.indexOf(item);
 
           return (
             <article
@@ -188,26 +206,14 @@ const Certificates = () => {
 
               <div className="certificate-card-footer">
                 <div className="certificate-card-actions">
-                  {item.viewUrl ? (
-                    <a
-                      href={item.viewUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="project-link certificate-view-button"
-                      aria-label={`Open original certificate PDF for ${item.title}`}
-                    >
-                      Show Details <Eye size={15} />
-                    </a>
-                  ) : (
-                    <button
-                      type="button"
-                      className="project-link certificate-view-button"
-                      onClick={() => setSelectedCertificate(item)}
-                      aria-label={`Show details for ${item.title}`}
-                    >
-                      Show Details <Eye size={15} />
-                    </button>
-                  )}
+                  <button
+                    type="button"
+                    className="project-link certificate-view-button"
+                    onClick={() => openCertificate(item)}
+                    aria-label={`Show details for ${item.title}`}
+                  >
+                    {item.viewUrl ? 'Preview' : 'Show Details'} <Eye size={15} />
+                  </button>
 
                   {hasVerification && (
                     <MagneticButton
@@ -241,7 +247,7 @@ const Certificates = () => {
         </MagneticButton>
       </div>
 
-      {selectedCertificate && (
+      {selectedCertificate && createPortal(
         <div
           className="certificate-modal-backdrop"
           onMouseDown={(event) => {
@@ -251,10 +257,11 @@ const Certificates = () => {
           }}
         >
           <section
-            className="certificate-modal"
+            className={`certificate-modal ${selectedCertificate.viewUrl ? 'has-preview' : ''}`}
             role="dialog"
             aria-modal="true"
             aria-labelledby="certificate-modal-title"
+            data-lenis-prevent
           >
             <button
               type="button"
@@ -288,14 +295,39 @@ const Certificates = () => {
             )}
 
             {selectedCertificate.viewUrl && (
-              <a
-                href={selectedCertificate.viewUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="project-link certificate-verify-button"
-              >
-                View Original Certificate <ExternalLink size={15} />
-              </a>
+              <div className="certificate-pdf-frame">
+                {!pdfLoaded && (
+                  <div className="certificate-pdf-loading">
+                    <FileText size={26} />
+                    Loading certificate preview…
+                  </div>
+                )}
+                <iframe
+                  src={`${selectedCertificate.viewUrl}#toolbar=0&navpanes=0&view=FitH`}
+                  title={`${selectedCertificate.title} certificate`}
+                  onLoad={() => setPdfLoaded(true)}
+                />
+              </div>
+            )}
+
+            {selectedCertificate.viewUrl && (
+              <div className="certificate-modal-actions">
+                <a
+                  href={selectedCertificate.viewUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="project-link certificate-verify-button"
+                >
+                  Open Full PDF <ExternalLink size={15} />
+                </a>
+                <a
+                  href={selectedCertificate.viewUrl}
+                  download
+                  className="project-link secondary"
+                >
+                  Download <Download size={15} />
+                </a>
+              </div>
             )}
 
             {isValidWebUrl(selectedCertificate.credentialUrl) ? (
@@ -314,7 +346,8 @@ const Certificates = () => {
               </p>
             )}
           </section>
-        </div>
+        </div>,
+        document.body
       )}
     </section>
   );

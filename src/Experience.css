@@ -22,12 +22,12 @@
   border-radius: 999px;
   background: linear-gradient(
     to bottom,
-    rgba(167, 139, 250, 0.85),
-    rgba(139, 92, 246, 0.3) 70%,
-    rgba(139, 92, 246, 0.12)
+    rgba(var(--accent-light-rgb), 0.85),
+    rgba(var(--accent-rgb), 0.3) 70%,
+    rgba(var(--accent-rgb), 0.12)
   );
   transform-origin: top;
-  box-shadow: 0 0 14px rgba(139, 92, 246, 0.16);
+  box-shadow: 0 0 14px rgba(var(--accent-rgb), 0.16);
 }
 
 .experience-route-pulse {
@@ -37,8 +37,8 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #ddd6fe;
-  box-shadow: 0 0 10px rgba(196, 181, 253, 0.75);
+  background: var(--accent-pale);
+  box-shadow: 0 0 10px rgba(var(--accent-soft-rgb), 0.75);
   transform: translateX(-50%);
   animation: experience-route-travel 6s ease-in-out infinite alternate;
 }
@@ -67,9 +67,9 @@
 }
 
 .experience-card:hover {
-  border-color: rgba(139, 92, 246, 0.38);
+  border-color: rgba(var(--accent-rgb), 0.38);
   background: rgba(255, 255, 255, 0.05);
-  box-shadow: 0 16px 35px rgba(139, 92, 246, 0.08);
+  box-shadow: 0 16px 35px rgba(var(--accent-rgb), 0.08);
 }
 
 .experience-stop-left .experience-card {
@@ -89,13 +89,13 @@
   justify-self: center;
   width: 3.1rem;
   height: 3.1rem;
-  border: 1px solid rgba(196, 181, 253, 0.42);
+  border: 1px solid rgba(var(--accent-soft-rgb), 0.42);
   border-radius: 50%;
-  color: #e9d5ff;
+  color: var(--accent-pale);
   background: #151020;
   box-shadow:
-    0 0 0 5px rgba(139, 92, 246, 0.055),
-    0 0 22px rgba(139, 92, 246, 0.15);
+    0 0 0 5px rgba(var(--accent-rgb), 0.055),
+    0 0 22px rgba(var(--accent-rgb), 0.15);
 }
 
 .experience-card-topline {
@@ -108,7 +108,7 @@
 }
 
 .experience-type {
-  color: #c4b5fd;
+  color: var(--accent-soft);
   font-size: 0.68rem;
   font-weight: 650;
   letter-spacing: 0.15em;
@@ -134,10 +134,10 @@
   place-items: center;
   width: 2.7rem;
   height: 2.7rem;
-  border: 1px solid rgba(196, 181, 253, 0.18);
+  border: 1px solid rgba(var(--accent-soft-rgb), 0.18);
   border-radius: 0.85rem;
-  color: #c4b5fd;
-  background: rgba(139, 92, 246, 0.1);
+  color: var(--accent-soft);
+  background: rgba(var(--accent-rgb), 0.1);
 }
 
 .experience-heading-copy {
@@ -189,9 +189,9 @@
   gap: 0.5rem;
   margin-top: 0.9rem;
   padding: 0.65rem 0.8rem;
-  border: 1px solid rgba(139, 92, 246, 0.16);
+  border: 1px solid rgba(var(--accent-rgb), 0.16);
   border-radius: 0.75rem;
-  background: rgba(139, 92, 246, 0.07);
+  background: rgba(var(--accent-rgb), 0.07);
   font-size: 0.82rem;
 }
 
@@ -200,7 +200,7 @@
 }
 
 .experience-highlight strong {
-  color: #ddd6fe;
+  color: var(--accent-pale);
 }
 
 .experience-tags {
@@ -215,7 +215,7 @@
   border: 1px solid rgba(255, 255, 255, 0.065);
   border-radius: 999px;
   color: rgba(245, 247, 251, 0.8);
-  background: rgba(139, 92, 246, 0.1);
+  background: rgba(var(--accent-rgb), 0.1);
   font-size: 0.74rem;
 }
 
@@ -252,11 +252,11 @@
   justify-self: center;
   width: 3.1rem;
   height: 3.1rem;
-  border: 1px solid rgba(196, 181, 253, 0.3);
+  border: 1px solid rgba(var(--accent-soft-rgb), 0.3);
   border-radius: 50%;
-  color: #c4b5fd;
+  color: var(--accent-soft);
   background: #100d19;
-  box-shadow: 0 0 18px rgba(139, 92, 246, 0.12);
+  box-shadow: 0 0 18px rgba(var(--accent-rgb), 0.12);
   animation: experience-up-next-glow 3s ease-in-out infinite;
 }
 
@@ -265,22 +265,22 @@
   grid-row: 1;
   min-width: 0;
   padding: 1.1rem 1.25rem;
-  border: 1px dashed rgba(167, 139, 250, 0.26);
+  border: 1px dashed rgba(var(--accent-light-rgb), 0.26);
   border-radius: 1.1rem;
-  background: rgba(139, 92, 246, 0.035);
+  background: rgba(var(--accent-rgb), 0.035);
   transition:
     border-color 0.25s ease,
     background 0.25s ease;
 }
 
 .experience-up-next-card:hover {
-  border-color: rgba(167, 139, 250, 0.42);
-  background: rgba(139, 92, 246, 0.055);
+  border-color: rgba(var(--accent-light-rgb), 0.42);
+  background: rgba(var(--accent-rgb), 0.055);
 }
 
 .experience-up-next-card .experience-type {
   margin: 0 0 0.7rem;
-  color: #c4b5fd;
+  color: var(--accent-soft);
 }
 
 .experience-up-next-card h3 {
@@ -300,11 +300,11 @@
 @keyframes experience-up-next-glow {
   0%,
   100% {
-    box-shadow: 0 0 12px rgba(139, 92, 246, 0.08);
+    box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.08);
   }
 
   50% {
-    box-shadow: 0 0 22px rgba(139, 92, 246, 0.2);
+    box-shadow: 0 0 22px rgba(var(--accent-rgb), 0.2);
   }
 }
 

@@ -11,6 +11,11 @@ import Stats from './components/Stats';
 import Experience from './components/Experience';
 import Contact from './components/Contact';
 import LoadingScreen from './components/LoadingScreen';
+import GitHubStats from './components/GitHubStats';
+import CommandPalette from './components/CommandPalette';
+import Terminal from './components/Terminal';
+import Effects from './components/Effects';
+import Toast from './components/Toast';
 
 function App() {
   const [isLoading, setIsLoading] = useState(true);
@@ -37,7 +42,7 @@ function App() {
       }
     };
 
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
 
     return () => {
@@ -63,6 +68,11 @@ function App() {
       <div className="ambient-orb orb-left" />
       <div className="ambient-orb orb-right" />
 
+      <Effects />
+      <CommandPalette />
+      <Terminal />
+      <Toast />
+
       <Sidebar />
 
       <main className="main-content">
@@ -84,6 +94,9 @@ function App() {
         <Projects />
         <div className="section-divider" />
 
+        <GitHubStats />
+        <div className="section-divider" />
+
         <Certificates />
         <div className="section-divider" />
 
@@ -91,7 +104,7 @@ function App() {
 
         <footer className="site-footer">
           <p>Vedant Vasundekar</p>
-          <p>Built with React + Framer Motion</p>
+          <p>Built with React + Framer Motion </p>
           <p>© 2026</p>
         </footer>
       </main>

@@ -1,6 +1,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import MagneticButton from "./MagneticButton";
+import Tilt from "./Tilt";
 
 const heroLines = ["VEDANT", "VASUNDEKAR"];
 
@@ -61,13 +62,25 @@ const Hero = () => {
             ease: "easeOut",
           }}
         >
-          <div className="hero-portrait-frame">
-            <img
-              src="\images\vedant_profile.jpeg"
-              alt="Vedant Vasundekar"
-              className="hero-portrait"
-            />
-          </div>
+          <Tilt className="hero-portrait-tilt" max={12} scale={1.03}>
+            <div className="hero-portrait-frame">
+              <img
+                src="/images/vedant_profile.jpeg"
+                alt="Vedant Vasundekar"
+                className="hero-portrait"
+              />
+            </div>
+          </Tilt>
+
+          <button
+            type="button"
+            className="hero-kbd-hint"
+            onClick={() =>
+              window.dispatchEvent(new CustomEvent("open-command-palette"))
+            }
+          >
+            Press <kbd>Ctrl</kbd> <kbd>K</kbd> to explore
+          </button>
         </motion.div>
       </div>
     </section>
