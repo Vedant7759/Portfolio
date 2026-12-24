@@ -95,6 +95,34 @@ const certificates = [
     viewUrl: '',
     credentialId: '',
   },
+  {
+    title: 'Claude Code 101',
+    issuer: 'Anthropic · Claude Academy',
+    kind: 'AI & Agentic Tooling',
+    logoSlug: 'claude',
+    logoText: 'CLAUDE',
+    logoColor: '#d97757',
+    description:
+      'Agentic coding workflows, codebase navigation, and AI-assisted software engineering with Claude Code.',
+    credentialUrl:
+      'https://academy.claude.com/verify/9920caa1d0b1d1f9d9b1aedbd3edbe29',
+    viewUrl: '/certificates/Claude-Code-101.pdf',
+    credentialId: '9920caa1d0b1d1f9d9b1aedbd3edbe29',
+  },
+  {
+    title: 'Introduction to Model Context Protocol',
+    issuer: 'Anthropic · Claude Academy',
+    kind: 'AI & Agentic Tooling',
+    logoSlug: 'claude',
+    logoText: 'CLAUDE',
+    logoColor: '#d97757',
+    description:
+      'Foundations of Model Context Protocol (MCP) for connecting AI applications to external tools, data sources, and prompts.',
+    credentialUrl:
+      'https://academy.claude.com/verify/b4e86c1df5a200d3f52c899dfcc798f0',
+    viewUrl: '/certificates/Introduction-to-Model-Context-Protocol.pdf',
+    credentialId: 'b4e86c1df5a200d3f52c899dfcc798f0',
+  },
 ];
 
 const isValidWebUrl = (url) => /^https?:\/\/\S+$/i.test(url || '');

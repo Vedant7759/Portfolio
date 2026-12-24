@@ -4,7 +4,7 @@ const stats = [
   { value: '8.8 / 10', label: 'B.Tech CGPA' },
   { value: '1', label: 'Industry Internship' },
   { value: '3', label: 'Featured Resume Projects' },
-  { value: '6', label: 'Key Credentials' },
+  { value: '8', label: 'Key Credentials' },
 ];
 
 const Stats = () => {
